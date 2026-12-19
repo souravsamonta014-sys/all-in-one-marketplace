@@ -14,15 +14,12 @@ import { auth, allow } from './auth.js';
 
 const app = express();
 
-// Server folder location
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Image upload folder: server/uploads
 const uploadDir = path.resolve(__dirname, '../uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
 
-// Image upload configuration
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, uploadDir);
@@ -51,17 +48,18 @@ const upload = multer({
   }
 });
 
-// Middleware
+// CORS: Localhost and deployed Render frontend
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'http://localhost:5174'
-  ]
+    'http://localhost:5174',
+    'https://all-in-one-marketplace.onrender.com'
+  ],
+  credentials: true
 }));
 
 app.use(express.json({ limit: '1mb' }));
 
-// Make uploaded images publicly accessible
 app.use('/uploads', express.static(uploadDir));
 
 const secret =
@@ -192,7 +190,7 @@ app.get('/api/auth/me', auth, (req, res) => {
   res.json({ user: req.user });
 });
 
-// Approved products for shop
+// Approved products
 app.get('/api/products', (req, res) => {
   const { q = '', category = '' } = req.query;
 
@@ -638,6 +636,6 @@ const port = process.env.PORT || 5000;
 
 app.listen(port, () => {
   console.log(
-    `ALL IN ONE API running at http://localhost:${port}`
+    `ALL IN ONE API running on port ${port}`
   );
 });
