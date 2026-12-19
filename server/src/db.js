@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
+import bcrypt from 'bcryptjs';
 
 const dataDir = path.resolve('data');
 fs.mkdirSync(dataDir, { recursive: true });
@@ -56,7 +57,24 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 `);
 
-// Create a demo seller for sample products
+// Create default admin account
+const adminEmail = 'admin@allinone.com';
+const adminPassword = 'Admin@12345';
+
+const existingAdmin = db.prepare(
+ 'SELECT id FROM users WHERE email = ?'
+).get(adminEmail);
+
+if (!existingAdmin) {
+ const hash = await bcrypt.hash(adminPassword, 12);
+
+ db.prepare(`
+  INSERT INTO users (name, email, password_hash, role)
+  VALUES (?, ?, ?, ?)
+ `).run('Administrator', adminEmail, hash, 'admin');
+}
+
+// Create demo seller
 db.prepare(`
  INSERT OR IGNORE INTO users
  (name,email,password_hash,role)
@@ -76,7 +94,6 @@ const approved = db.prepare(
  "SELECT COUNT(*) AS n FROM products WHERE status='approved'"
 ).get().n;
 
-// Add sample products if no approved products exist
 if (approved === 0) {
  const insert = db.prepare(`
   INSERT INTO products
