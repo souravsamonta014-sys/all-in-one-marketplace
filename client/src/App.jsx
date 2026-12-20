@@ -23,8 +23,16 @@ const imageSrc = url =>
     : `${API.replace(/\/api\/?$/, '')}${url || ''}`;
 
 const categories = [
-  'All', 'Fashion', 'Electronics', 'Home & Kitchen',
-  'Beauty', 'Footwear', 'Accessories', 'Toys', 'Grocery'
+  'All',
+  'Fashion',
+  'Electronics',
+  'Mobile Phones',
+  'Home & Kitchen',
+  'Beauty',
+  'Footwear',
+  'Accessories',
+  'Toys',
+  'Grocery'
 ];
 
 const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
@@ -531,7 +539,7 @@ function App() {
                     key={c}
                   >
                     <span>
-                      {['✦', '👗', '📱', '🏠', '💄', '👟', '👜', '🧸', '🥑'][i]}
+                      {['✦', '👗', '💻', '📱', '🏠', '💄', '👟', '👜', '🧸', '🥑'][i]}
                     </span>
                     {c}
                   </button>
@@ -553,10 +561,29 @@ function App() {
                     );
 
                     return (
-                      <article className="product" key={p.id}>
+                      <article
+                        className="product"
+                        key={p.id}
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          height: '100%',
+                          minWidth: 0,
+                          overflow: 'hidden'
+                        }}
+                      >
 
-                        {/* Main product image */}
-                        <div className="productimg">
+                        <div
+                          className="productimg"
+                          style={{
+                            height: '220px',
+                            minHeight: '220px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            overflow: 'hidden'
+                          }}
+                        >
                           {images.length > 0 ? (
                             <img
                               key={images[activeIndex]}
@@ -584,7 +611,6 @@ function App() {
                           </label>
                         </div>
 
-                        {/* Image thumbnails */}
                         {images.length > 1 && (
                           <div
                             className="product-thumbnails"
@@ -634,25 +660,68 @@ function App() {
                           </div>
                         )}
 
-                        <div className="productinfo">
+                        <div
+                          className="productinfo"
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            flex: 1,
+                            padding: '14px'
+                          }}
+                        >
                           <small>{p.category} · {p.seller_name}</small>
-                          <h3>{p.title}</h3>
-                          <p>{p.description}</p>
 
-                          <div className="productbottom">
-                            <strong>{money(p.price)}</strong>
+                          <h3>{p.title}</h3>
+
+                          <p
+                            style={{
+                              display: '-webkit-box',
+                              WebkitLineClamp: 2,
+                              WebkitBoxOrient: 'vertical',
+                              overflow: 'hidden',
+                              minHeight: '40px'
+                            }}
+                          >
+                            {p.description}
+                          </p>
+
+                          <div
+                            className="productbottom"
+                            style={{
+                              marginTop: 'auto',
+                              paddingTop: '12px',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '12px'
+                            }}
+                          >
+                            <strong
+                              style={{
+                                fontSize: '21px',
+                                color: '#171717'
+                              }}
+                            >
+                              {money(p.price)}
+                            </strong>
 
                             <div
                               className="product-actions"
                               style={{
                                 display: 'flex',
-                                gap: '7px',
-                                flexWrap: 'wrap'
+                                gap: '8px',
+                                width: '100%'
                               }}
                             >
                               <button
                                 disabled={!p.stock}
                                 onClick={() => add(p)}
+                                style={{
+                                  flex: 1,
+                                  minWidth: 0,
+                                  padding: '11px 8px',
+                                  borderRadius: '9px',
+                                  cursor: p.stock ? 'pointer' : 'not-allowed'
+                                }}
                               >
                                 Add to bag +
                               </button>
@@ -662,12 +731,15 @@ function App() {
                                 disabled={!p.stock}
                                 onClick={() => buyNow(p)}
                                 style={{
+                                  flex: 1,
+                                  minWidth: 0,
                                   background: '#7c3aed',
                                   color: '#fff',
                                   border: 'none',
-                                  padding: '9px 13px',
-                                  borderRadius: '8px',
-                                  cursor: p.stock ? 'pointer' : 'not-allowed'
+                                  padding: '11px 8px',
+                                  borderRadius: '9px',
+                                  cursor: p.stock ? 'pointer' : 'not-allowed',
+                                  fontWeight: 700
                                 }}
                               >
                                 Buy Now
@@ -1144,7 +1216,7 @@ function App() {
       <footer>
         <div className="footbrand">ALL IN ONE</div>
         <p>Everything you need, one marketplace.</p>
-        <small>© 2026 ALL IN ONE. Built for everyone.</small>
+        <small>©️ 2026 ALL IN ONE. Built for everyone.</small>
       </footer>
 
       {modal && (
